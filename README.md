@@ -32,3 +32,7 @@ repository has them, pull requests, and review. They are for people as much
 as for agents, and a sync replaces that folder whole, so an edit there is
 lost. The rules this repository adds are under `docs/rules/`, with
 their own index there.
+
+## Licence
+
+Apache License 2.0 — see [`LICENSE`](LICENSE). Copyright 2026 Chris Har.
