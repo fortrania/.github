@@ -85,6 +85,14 @@ translated with it.
 - **Left out**: a library whose terms restrict what it may be used for
   or how what is made from it may be named, and one whose authors
   publish no terms at all, however freely it is passed around.
+- **One version of a library, and no more.** A collection of libraries
+  made elsewhere often carries copies of others, frozen at its date and
+  sometimes changed. Translated here, such a collection refers to the
+  library the organization already has and leaves its own copy out. A
+  copy that differs is looked at before it is dropped: it may hold a
+  fix the library lacks, or a change the collection leans on. Whoever
+  needs the collection as it was frozen may keep its copies, which are
+  then its assembly's alone and meet no other.
 - **What is left out may still be translated on a developer's machine**,
   to try the translator on it. Nothing of it is committed, and nothing
   made from it is published.
