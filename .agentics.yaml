@@ -26,8 +26,8 @@ repository:
   publish-safe: true
   host: github                        # where the remote lives - agentics/rules/source-control/<host>.md
   role: organization                  # none | organization - organization where this is the repository that holds an organization's profile and rules, agentics/rules/organization/organization.md; absent means none
-  licence: "none"                     # none | Apache-2.0 | MIT | <SPDX id>; matches the LICENSE file
-  copyright-holder: ""                # the legal owner named in LICENSE or NOTICE; empty when licence is none
+  licence: "Apache-2.0"               # none | Apache-2.0 | MIT | <SPDX id>; matches the LICENSE file
+  copyright-holder: "Chris Har"       # the legal owner named in LICENSE or NOTICE; empty when licence is none
 
 organization:
   # The organization this repository belongs to - agentics/rules/organization/organization.md,
