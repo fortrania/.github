@@ -12,7 +12,7 @@ repository says whose work it translates and under which terms.
 | Repository | What it is |
 |---|---|
 | [dc-fortrania](https://github.com/fortrania/dc-fortrania) | the translator: a .NET tool, a build package that translates as a project builds, and the small managed runtime the translated code runs on |
-| [dc-spice](https://github.com/fortrania/dc-spice) | SPICE for .NET: an unofficial port of NASA's SPICE Toolkit to managed C#, translated from its FORTRAN 77 sources |
+| [dc-fortrania-spice](https://github.com/fortrania/dc-fortrania-spice) | SPICE for .NET: an unofficial port of NASA's SPICE Toolkit to managed C#, translated from its FORTRAN 77 sources |
 
 ## How it is arranged
 
