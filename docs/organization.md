@@ -26,7 +26,7 @@ translated with it.
 |---|---|---|
 | the translator | Fortrania itself | `dc-fortrania` |
 | a collection | many libraries of one field, translated side by side | `dc-fortrania-numerics` |
-| a repository for one library | one library large enough to stand alone | `dc-spice` |
+| a repository for one library | one library large enough to stand alone | `dc-fortrania-spice` |
 
 - **A library goes to a collection unless it earns a repository of its
   own.** It earns one where it is not mathematics, a model of something
@@ -60,18 +60,22 @@ translated with it.
 
 | Named | Form | Example |
 |---|---|---|
-| a repository | `dc-` and what it holds; a collection is `dc-fortrania-` and its field | `dc-spice`, `dc-fortrania-numerics` |
-| a package | begins `Dracocephalum.`; a collection's is `Dracocephalum.Fortrania.` and its field, and a library with a package of its own adds its name | `Dracocephalum.Fortrania.Numerics` |
-| a namespace | the package's name | `Dracocephalum.Fortrania.Numerics` |
+| a package | `Fortrania.` and what it holds: a collection's field, or the library a repository of its own holds; a library with a package of its own in a collection adds its name | `Fortrania.Numerics`, `Fortrania.Spice` |
+| a namespace | the package's name | `Fortrania.Numerics` |
+| a repository | `dc-` and its package's name, in lower case with a dash for each dot | `dc-fortrania-numerics`, `dc-fortrania-spice` |
 
-- **A collection is scoped by `Fortrania`**, so that its name says how
-  its contents came to be: translated, and not written for .NET.
+- **Everything is scoped by `Fortrania`**, so that a name says how its
+  contents came to be: translated, and not written for .NET. The prefix
+  is the organization's on nuget.org, and no one else publishes under it.
+- **A library never takes a name of the translator's parts**:
+  `Fortrania.Runtime`, `Fortrania.Build`, `Fortrania.Cli` and
+  `Fortrania.Plugins` are the translator's, and any part it gains later.
 - **A name is never taken from where a library is distributed or from
   who funds or hosts it.** A repository named for a download site or for
   an agency reads as a connection with them, and there is none.
-- **The organization groups, and renames nothing.** A repository keeps
-  its `dc-` and a package its `Dracocephalum.`, as they were before the
-  organization was made.
+- **The names took this form once, before anything was released**:
+  what was `Dracocephalum.Fortrania.` and `Dracocephalum.` is
+  `Fortrania.`, and `dc-spice` is `dc-fortrania-spice`.
 - **A namespace does not change once it is released.** A library that
   moves from a shared assembly to a package of its own keeps its
   namespace, and the assembly it left forwards its types.
