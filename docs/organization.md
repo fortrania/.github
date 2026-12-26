@@ -19,6 +19,10 @@ translated with it.
 - **Kept out**: whatever is neither the translator nor translated with
   it. A library written in C# from the start does not belong here, even
   where it does what a translated one does.
+- **One thing more is kept: a saved copy of programs the translator is
+  tried on.** It is another author's work as published, held here so that
+  a check has a fixed set to fetch. It is no library of the family and is
+  never released as one.
 
 ## How its repositories are grouped
 
@@ -27,6 +31,7 @@ translated with it.
 | the translator | Fortrania itself | `dc-fortrania` |
 | a collection | many libraries of one field, translated side by side | `dc-fortrania-numerics` |
 | a repository for one library | one library large enough to stand alone | `dc-fortrania-spice` |
+| a saved copy | another author's programs, as published, to try the translator on | `burkardt-fortran` |
 
 - **A library goes to a collection unless it earns a repository of its
   own.** It earns one where it is not mathematics, a model of something
@@ -73,6 +78,10 @@ translated with it.
 - **A name is never taken from where a library is distributed or from
   who funds or hosts it.** A repository named for a download site or for
   an agency reads as a connection with them, and there is none.
+- **A saved copy is named for the work it holds, with no `dc-` and no
+  `Fortrania`**: `burkardt-fortran`. Both prefixes say whose work a
+  repository is, and a saved copy is not ours. It has no package and no
+  namespace.
 - **The names took this form once, before anything was released**:
   what was `Dracocephalum.Fortrania.` and `Dracocephalum.` is
   `Fortrania.`, and `dc-spice` is `dc-fortrania-spice`.
@@ -97,6 +106,22 @@ translated with it.
   fix the library lacks, or a change the collection leans on. Whoever
   needs the collection as it was frozen may keep its copies, which are
   then its assembly's alone and meet no other.
+- **A saved copy holds only files whose own text says permissive terms**,
+  and the same of every file each program is built with. It is stricter
+  than a library's rule on purpose, since nothing is made of it here but
+  test results:
+  - **Its files are as published, byte for byte**, with the address and
+    the commit they were taken from, and a list that says of every file
+    left out why it was.
+  - **A change is taken only as a correction of a fault, published
+    under terms that allow it**, each as a commit of its own that names
+    where it comes from, after a tag of the copy as published.
+  - **It carries the terms its files state, not the organization's
+    usual ones**, and says in its first lines that it is unofficial and
+    that its author has no part in it.
+  - **A version of another author's work is left out even where its
+    files say permissive terms**: a library has its own repository
+    here, from its own source, or none.
 - **What is left out may still be translated on a developer's machine**,
   to try the translator on it. Nothing of it is committed, and nothing
   made from it is published.
@@ -129,3 +154,8 @@ The owner of the organization decides, by the headings above.
    by after the first deploy all the same.
 5. **Its row in the profile**, `profile/README.md` here, when it is
    public.
+
+A saved copy takes steps 1 and 2 and is private at first. It is not
+initialized with the toolkit: it holds no code of ours to build, and its
+files are not to be changed by a tool. The script that made it is in it,
+and makes it again.
