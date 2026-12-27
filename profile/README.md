@@ -14,6 +14,19 @@ repository says whose work it translates and under which terms.
 | [dc-fortrania](https://github.com/fortrania/dc-fortrania) | the translator: a .NET tool, a build package that translates as a project builds, and the small managed runtime the translated code runs on |
 | [dc-fortrania-spice](https://github.com/fortrania/dc-fortrania-spice) | SPICE for .NET: an unofficial port of NASA's SPICE Toolkit to managed C#, translated from its FORTRAN 77 sources |
 
+## What it depends on
+
+What Fortrania stands on that is made elsewhere, and is no part of this
+organization:
+
+| Repository | What it is | What needs it |
+|---|---|---|
+| [dc-numerics](https://github.com/dracocephalum/dc-numerics) | `Dracocephalum.Numerics`: kernels for work over many elements at once, with a chosen accuracy of arithmetic and the same results on every processor, and the functions of mathematics the platform has not | the runtime, and so every translated program: the product of matrices and such functions as `ERF` are its |
+
+It is written in C# from the start and is not a translation, which is
+why it is kept apart: this organization holds the translator and what is
+translated with it.
+
 ## What the translator is checked with
 
 Two more repositories hold other authors' work as it was published, kept
