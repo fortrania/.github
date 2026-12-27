@@ -31,7 +31,7 @@ translated with it.
 | the translator | Fortrania itself | `dc-fortrania` |
 | a collection | many libraries of one field, translated side by side | `dc-fortrania-numerics` |
 | a repository for one library | one library large enough to stand alone | `dc-fortrania-spice` |
-| a saved copy | another author's programs, as published, to try the translator on | `burkardt-fortran` |
+| a saved copy | another author's programs, as published, to try the translator on | `burkardt-fortran`, `nist-fcvs21` |
 
 - **A library goes to a collection unless it earns a repository of its
   own.** It earns one where it is not mathematics, a model of something
@@ -82,6 +82,13 @@ translated with it.
   `Fortrania`**: `burkardt-fortran`. Both prefixes say whose work a
   repository is, and a saved copy is not ours. It has no package and no
   namespace.
+- **A saved copy may carry the name of the work's author where that is
+  what the work is known by, an agency too**: `nist-fcvs21`. The rule
+  above is for what is made here, a library or a translation, which a
+  name must not tie to anyone else. A saved copy is the author's work
+  and nothing else, so the author's name says only whose it is; its
+  first lines say that it is unofficial and that the author has no part
+  in it.
 - **The names took this form once, before anything was released**:
   what was `Dracocephalum.Fortrania.` and `Dracocephalum.` is
   `Fortrania.`, and `dc-spice` is `dc-fortrania-spice`.
@@ -110,15 +117,27 @@ translated with it.
   and the same of every file each program is built with. It is stricter
   than a library's rule on purpose, since nothing is made of it here but
   test results:
+  - **One other way in: a work its publisher released as a whole under
+    a statement of its own**, published with the work, that puts it in
+    the public domain or allows it to be passed on freely, where the
+    files carry no terms in their text. The statement is kept in the
+    copy word for word, with where it was published, and what it asks
+    of whoever passes the work on is done there. The first is a
+    validation suite of a government agency.
   - **Its files are as published, byte for byte**, with the address and
-    the commit they were taken from, and a list that says of every file
-    left out why it was.
+    the commit they were taken from, or the archive and its hash, and a
+    list that says of every file left out why it was.
   - **A change is taken only as a correction of a fault, published
     under terms that allow it**, each as a commit of its own that names
     where it comes from, after a tag of the copy as published.
-  - **It carries the terms its files state, not the organization's
-    usual ones**, and says in its first lines that it is unofficial and
-    that its author has no part in it.
+  - **It carries the terms its files state, or its publisher's
+    statement, not the organization's usual ones**, and says in its
+    first lines that it is unofficial and that its author has no part
+    in it.
+  - **A change that is no correction of a fault is never made in the
+    copy.** Whoever runs it keeps such a change as a patch of their
+    own, applied to a copy before it is run, and the copy's README says
+    where the patches of the project it was made for are.
   - **A version of another author's work is left out even where its
     files say permissive terms**: a library has its own repository
     here, from its own source, or none.
