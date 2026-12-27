@@ -14,6 +14,29 @@ repository says whose work it translates and under which terms.
 | [dc-fortrania](https://github.com/fortrania/dc-fortrania) | the translator: a .NET tool, a build package that translates as a project builds, and the small managed runtime the translated code runs on |
 | [dc-fortrania-spice](https://github.com/fortrania/dc-fortrania-spice) | SPICE for .NET: an unofficial port of NASA's SPICE Toolkit to managed C#, translated from its FORTRAN 77 sources |
 
+## What the translator is checked with
+
+Two more repositories hold other authors' work as it was published, kept
+as fixed sets to fetch. Each is unofficial: its author neither made the
+copy nor has any part in it, and each says where it is from and under
+which terms. Neither is a library of this organization.
+
+| Repository | Kind | What it is |
+|---|---|---|
+| [nist-fcvs21](https://github.com/fortrania/nist-fcvs21) | conformance | FCVS 2.1, the FORTRAN 77 compiler validation suite of NIST: 192 programs that test a compiler statement by statement |
+| [burkardt-fortran](https://github.com/fortrania/burkardt-fortran) | corpus | the part of John Burkardt's Fortran 90 codes that is under the MIT license: 264 test programs with the libraries they use |
+
+- **Conformance** asks whether the translator passes a suite written to
+  check the language's standard. **A corpus** asks whether real
+  programs, written for use and not as tests, give what a reference
+  compiler's builds of them give.
+- **Both are run from the translator's repository**, by workflows
+  started by hand: the translation of each program is run beside the
+  reference compiler's build of it, and what the two print is compared.
+- **The copies are never changed for a run.** What a run needs that the
+  authors did not write is kept as patches in the translator's
+  repository, and each copy's README says where.
+
 ## How it is arranged
 
 How the repositories are grouped and named, and what may be added, is in
