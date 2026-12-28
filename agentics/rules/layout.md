@@ -23,11 +23,12 @@ and neither can be released without the other — while the folders still claim
 they are separate. So a component consumes another as a package, at a
 version, from where packages are published.
 
-Until there is such a place, a reference by path is allowed as a **recorded**
-workaround, and the record is what keeps it temporary: the comment the
-toolchain's file gives, above each one, verbatim, and one entry under
-*Decisions pending* in `TODO.md` naming the switch to packages as what closes
-it.
+Until the repository publishes its packages, by
+[`delivery/delivery.md`](delivery/delivery.md), a reference by path is allowed
+as a **recorded** workaround, and the record is what keeps it temporary: the
+comment the toolchain's file gives, above each one, verbatim, and one entry
+under *Decisions pending* in `TODO.md` naming the switch to packages as what
+closes it.
 
 **A component that is never released may reference another by path.**
 The rule above protects a release: two components that are each released,
@@ -66,9 +67,9 @@ other — not merely because there are two things to deploy.
 | **standalone** | exactly one | the component *is* the repository |
 | **monorepo** | many | each lives under a category folder at the root |
 
-So standalone is not "a small repo" — it is a **single-component** repo. Several
-projects built from one solution are still standalone, and so are several
-deliverables produced from it.
+So standalone is not "a small repo" — it is a **single-component** repo.
+Several projects built from one solution are still standalone, and so are
+several deliverables produced from it.
 
 ## Naming rules
 
@@ -99,12 +100,11 @@ The component is the repository. Its code is at the root, beside the root
 documents, `agentics/` and, once there is something to put in it, `docs/`:
 
     <repo-root>/
-      AGENTS.md
-      README.md                      the component README - what it is, how to run it
-      agentics/                      the toolkit's: rules/ this repository is held to, and templates/; replaced whole by a sync
-      docs/
-        rules/                     the repository's own rules and their index, AGENTS.md - once it has any
-      ...                            the component, as its toolchain lays it out
+      AGENTS.md README.md the component README - what it is, how to run it
+      agentics/ the toolkit's: rules/ this repository is held to, and
+      templates/; replaced whole by a sync docs/ rules/ the repository's own
+      rules and their index, AGENTS.md - once it has any ... the component, as
+      its toolchain lays it out
 
 The whole tree, with the build files a toolchain puts at the root, is in the
 toolchain's file.
@@ -119,29 +119,22 @@ noise, and a folder that exists implies a decision that has not been made:
 | `services/` | deployable services |
 | `libraries/` | packages published for others to consume |
 | `jobs/` | scheduled executables (Kubernetes CronJobs and similar) |
-| `tools/` | never shipped to production: what builds, tests or measures the rest, a benchmark project among them |
+| `tools/` | never shipped to production: what builds, tests or measures the rest, a benchmark project among them; one that a check on demand runs is named for the check's kind, [`delivery/checks-on-demand.md`](delivery/checks-on-demand.md) |
 | `examples/` | runnable samples of the repository's own libraries, a component per subject holding its scenarios; never shipped — see *Samples* below |
 | `infrastructure/` | Terraform and similar provisioning |
 | `ui/` | front-end applications that are **deployed** — a shared component library is a package and belongs in `libraries/` |
 | `docs/` | documentation written for people — architecture, decisions, guides — and `rules/`, the repository's own rules with their index |
-| `agentics/` | what agents follow: `rules/` and `templates/`; the toolkit's, shipped with every repository and replaced whole by a sync |
+| `agentics/` | what agents follow: `rules/`, `templates/` and `scripts/`; the toolkit's, shipped with every repository and replaced whole by a sync |
 | `build/` | CI/CD pipeline definitions |
 
 Each component gets a kebab-case folder under its category, and **inside it
 the standalone layout of its toolchain repeats**:
 
     <repo-root>/
-      README.md                      map of categories
-      services/
-        README.md                    map of components in this category - one row each
-        proxy-gateway/
-          README.md                  what it is, how to run it, configuration
-          ...                        the component, as its toolchain lays it out
-      libraries/
-        README.md
-        message-contracts/
-          README.md
-          ...
+      README.md map of categories services/ README.md map of components in this
+      category - one row each proxy-gateway/ README.md what it is, how to run
+      it, configuration ... the component, as its toolchain lays it out
+      libraries/ README.md message-contracts/ README.md ...
 
 ### Nothing builds the repository as one
 
@@ -185,11 +178,11 @@ repository holds documents — notes, guides, rules — and builds nothing.
 ## The toolkit's rules and the repository's
 
 Two folders are the toolkit's, and a sync replaces them whole: `agentics/` —
-the rules under `rules/` and the templates — and the toolkit's shims under
-`.claude/skills/`, a shim of the same name included. Nothing in either is
-edited in place. A change to a rule that should hold everywhere is a pull
-request to the toolkit; one that holds only here is a rule of the repository's
-own.
+the rules under `rules/`, the templates and the scripts — and the toolkit's
+shims under `.claude/skills/`, a shim of the same name included. Nothing in
+either is edited in place. A change to a rule that should hold everywhere is a
+pull request to the toolkit; one that holds only here is a rule of the
+repository's own.
 
 The repository's own rules live in the folders `rules.local` in
 `.agentics.yaml` names — `docs/rules/` by default — each with an `AGENTS.md`
@@ -204,7 +197,8 @@ repository's own keeps a name no toolkit shim has.
 
 A row with no rule behind it is not a rule and does not open the folder: one
 that only sends the reader to a document of the repository's own —
-`VARIANCES.md`, `PENDING.md`, `ROADMAP.md`, a folder's README — goes in the root `AGENTS.md`
+`VARIANCES.md`, `PLANNED.md`, `IDEAS.md`, `ROADMAP.md`, a folder's README —
+goes in the root `AGENTS.md`
 outside the block, a second table in the same columns right after it, which no
 sync touches. The index is for rules; its links resolve only once its rows are
 in the block, so an index that holds nothing else is a broken file wherever it
@@ -268,32 +262,59 @@ which fact goes in which of these documents, and which stays in the code, is
 [`coding/where-facts-live.md`](coding/where-facts-live.md). It
 is the page an agent reads before changing anything, so `AGENTS.md` points at
 it. A repository that mirrors a reference product may add `VARIANCES.md` for
-the deliberate differences and `PENDING.md` for features deferred with their
-approach decided; both leave `TODO.md` for what is owed soon, and their rows
-go in `AGENTS.md` outside the generated block, not in a local rules index —
-*The toolkit's rules and the repository's* above.
+the deliberate differences. What is planned, and what is only an idea, have
+documents of their own, below. The rows of all three go in `AGENTS.md`
+outside the generated block, not in a local rules index — *The toolkit's
+rules and the repository's* above.
+
+### What is planned, and what is only an idea
+
+Two more documents are optional, and take out of `TODO.md` what is not owed
+now. With it they are three steps of how far a thing is decided:
+
+| Document | An entry is there because | It leaves when |
+|---|---|---|
+| `IDEAS.md` | someone thought of it, and it may never be wanted | it is taken up into `PLANNED.md` or `TODO.md`, or dropped |
+| `PLANNED.md` | it belongs to the product and nobody is working on it: it waits its turn, or is deferred until something calls for it | work starts and it is in `TODO.md`, or it is built and `DESIGN.md` has it |
+| `TODO.md` | it is owed, blocked or undecided now | it is done |
+
+- **`PLANNED.md` promises that a thing is on the radar, and no more**: not
+  that it will be built, and not when. An entry says what it waits for, a
+  turn, a need, a first user, and the approach where one is decided.
+- **`IDEAS.md` promises nothing.** An entry may turn out not to be worth
+  doing, and is allowed to be vague and to be wrong; writing it down saves
+  thinking of it again. It says what would settle it, where that is known.
+- **The test between the two is whether anyone has decided that the thing
+  belongs to the product.** Where nobody has, it is an idea, however well
+  it is worked out.
+- **A repository with neither keeps to `TODO.md`**, and adds one the day
+  `TODO.md` holds what nobody means to do soon. Initialization writes
+  neither.
+- **An entry moves, and is not copied.** What is taken up leaves the
+  document it was in, in the change that takes it up.
 
 ### A roadmap, where the plan has outgrown its file
 
 `ROADMAP.md` is optional, and most repositories never need one. It is
-added when the horizon is long and `PENDING.md` no longer shows it: the
+added when the horizon is long and `PLANNED.md` no longer shows it: the
 order of the work is spread over several sections, finished steps are
 still listed among the open ones, and nobody can say from the file what
 comes next or what waits for what. Until then the order is a list in
-`PENDING.md` or `TODO.md`, and a roadmap would only say it twice.
+`PLANNED.md` or `TODO.md`, and a roadmap would only say it twice.
 
 Where a repository has one:
 
 - **It holds the order, and the other documents the detail.** Stages in
   the order they are to be reached, each a paragraph: what it is for, what
-  it needs first, roughly what it takes, and the sections of `PENDING.md`
+  it needs first, roughly what it takes, and the sections of `PLANNED.md`
   or `TODO.md` that hold its parts. An ordered list of steps that lived in
   one of those moves here, and the file it left points here.
 - **It may hold what nothing else does.** A stage far off, a direction, an
-  idea worth keeping in view, needs no section in `PENDING.md`, no entry
+  idea worth keeping in view, needs no section in `PLANNED.md`, no entry
   in `TODO.md` and no plan behind it. It is a paragraph here until it
   comes near, and is worked out then. The roadmap is the least exact of
-  the root documents on purpose.
+  the root documents on purpose. An idea that is of no stage is in
+  `IDEAS.md`, where the repository has one.
 - **A stage is named for what it ends with, and not numbered** in its
   heading: a reference to it from another document is its name, and a
   number in the heading is a name that changes when a stage is put in
@@ -311,6 +332,86 @@ Where a repository has one:
 Its row goes in `AGENTS.md` beside the others of the repository's own:
 read it when asked what comes next, in what order, or what a piece of
 work waits for.
+
+### A root document that has outgrown one read
+
+Optional, and most repositories never need it: a `DESIGN.md` is meant to
+stay short. Some do not, a product that implements a large specification
+above all.
+
+**It is done for what a document costs to read.** A document is read
+whole or not at all: an agent that needs one decision of a `DESIGN.md`
+of 300 KB pays for all of it, some 75,000 tokens, every time, and a tool
+that fetches a page may cut it short before the decision. Parted by
+area, the same question costs the page at the root and one part, a
+tenth of that. [`optimize.md`](optimize.md) has the arithmetic and how
+to measure; a document past about 80 KB is where it starts to pay.
+
+**What the toolkit gives is where things go**, and each of these stands
+by itself. A repository that exists takes them one at a time, in this
+order, and may stop after any.
+
+- **The document is parted by area**, into `docs/<document>/<area>.md`,
+  as `docs/design/memory.md`. An area is what is read together and
+  changes together, most often a part of the code, and not a version of
+  a specification or a date: the cut is right where a question is
+  answered by one part. A part is kept under the size above, and one
+  that nears it is parted again by what it is about.
+- **The page at the root stays**, under its name, for a person who comes
+  to it and as the one page an agent reads first: how the whole works in
+  a few lines that seldom change, and a table of the parts with what
+  each holds, so that the part to read is chosen without opening any.
+- **Two documents parted alike use the same names.** Where the design
+  and the plan are both in parts, `docs/planned/memory.md` holds what is
+  planned of what `docs/design/memory.md` has built, and a plan that is
+  built moves from the one to the other in the change that builds it.
+- **A decision is a heading that states it**, a sentence and not a
+  title, so that it has an address and a reader can go to it without
+  reading what stands around it. What follows says why, what was
+  measured and what was not taken. The lint is told that a heading may
+  be as long as a sentence, `heading_line_length` under `MD013`, and the
+  heading ends without a full stop, which `MD026` reports.
+- **A citation is a link to the heading**, never the document's name
+  and a quoted title. In prose the link is by reference, `[*Title*][]`
+  with where it leads at the end of the file, so that lines stay under
+  their length; in a table it is in line.
+
+**Moving the text is done by a script, and shown to have changed
+nothing.** The parts are cut by a list of which passage goes where,
+which is what is reviewed; the script holds the words of every passage
+before against after, and a change of wording is a commit of its own.
+A move reviewed by reading thousands of moved lines is not reviewed.
+
+**What a repository may build on this is its own**, written in its own
+toolchain and kept by it; the toolkit ships none of it. One repository
+that uses the toolkit has each of these, and they are given as what was
+found worth having there, not as rules:
+
+- **A test that follows every link** of the documents to its file and
+  to its heading, as the host makes an anchor of one, and holds each
+  part to its size. The scrub's check of links, in
+  [`scrub.md`](scrub.md), stops at the file, for a link by reference as
+  for one in line.
+- **A pipeline of the documents, apart from the one that builds.** A
+  workflow of its own lints the Markdown and runs the tests that read
+  documents and no other, building only what those need. It starts for
+  every Markdown file, the toolkit's rules among them, and for whatever
+  else a link leads to: the settings file, the licence, a picture. The
+  pipeline that builds then lists what a build reads and no document,
+  as its own comment has it, and a change to the code still runs those
+  tests there with the rest. Named in the list of the pipeline that
+  builds instead, the documents were found to leave a gap: a link leads
+  to files that list does not name, a rule of the toolkit say, and a
+  sync that renamed one started nothing and broke the test for whoever
+  came next.
+- **A list of the documents for a reader that fetches files**,
+  `llms.txt` at the root: each by the address that gives it as text,
+  with what it holds. A host may let such a reader fetch a file and not
+  list a folder, so a file is found from a list or not at all.
+- **A document that is a table written from the code**, where a product
+  has something to count: a row is a few lines that head the thing it
+  is about, a test writes the table from those lines and fails where
+  the table differs, and nobody edits the table.
 
 ## Creating a component
 
@@ -362,15 +463,15 @@ like one; see `csharp-unit-tests-rules.md`.
 
 Recorded so they are not re-litigated per repository:
 
-**`agentics/` for the rules, `docs/` for people.** The rules and templates
-agents follow live in `agentics/`, named for their audience, and ship with
-every repository. `docs/` is kept for documentation written for people —
+**`agentics/` for the rules, `docs/` for people.** The rules, templates and
+scripts agents follow live in `agentics/`, named for their audience, and ship
+with every repository. `docs/` is kept for documentation written for people —
 architecture, decisions, guides — and exists only when there is some. Mixing
-the two in one folder is what happened first: the rules were under `docs/`,
-on the grounds that `docs/` is what GitHub Pages expects — which is a reason
-about human documentation, and the wrong one for a folder of agent rules.
-When `docs/` does exist, it is `docs/`, not `doc/`: what GitHub Pages expects
-and what the .NET repositories use.
+the two in one folder is what happened first: the rules were under `docs/`, on
+the grounds that `docs/` is what GitHub Pages expects — which is a reason
+about human documentation, and the wrong one for a folder of agent rules. When
+`docs/` does exist, it is `docs/`, not `doc/`: what GitHub Pages expects and
+what the .NET repositories use.
 
 **`ui/`, not `apps/`.** The categories are cut by *kind of deliverable*, and
 `ui/` names that axis for a front-end the way `jobs/` does for a scheduled
@@ -400,10 +501,11 @@ file under the heading it had.
 
 **What a toolchain owns is listed.** `agentics/templates/<toolchain>/manifest`
 names its rules and its templates, and `root/` beside it holds the files it
-puts at the repository root, each at the path it has there. Every
-toolchain's files are under `agentics/`, listed in `repository.toolchains`
-or not; only a listed one has its files at the root and its rows in
-`AGENTS.md`.
+puts at the repository root, each at the path it has there. `toolchain.yaml`
+beside them says what a check needs to know of it: what its build reads, the
+folders its build writes, and the host's name for its packages. Every
+toolchain's files are under `agentics/`, listed in `repository.toolchains` or
+not; only a listed one has its files at the root and its rows in `AGENTS.md`.
 
 ### Adopting a toolchain
 
@@ -419,7 +521,8 @@ a change of its own, from a clean tree.
    supported and stop.
 2. **Its root files**, never over one that is there:
 
-       (cd agentics/templates/<toolchain>/root && find . -type f) | sed 's|^\./||' \
+       (cd agentics/templates/<toolchain>/root && find . -type f) | sed
+       's|^\./||' \
          | while read -r f; do [ -e "$f" ] && echo "exists: $f" || echo "to copy: $f"; done
 
    Copy each that is to copy, to the same path under the root. One that
@@ -435,9 +538,9 @@ a change of its own, from a clean tree.
    `toolchain: <name>` wherever a toolchain's text belongs, and the
    toolchain's own `root-AGENTS.md` has the part of each name:
 
-       awk -v name=<name> '{ sub(/\r$/, "") }
-         /^<!-- ==== part: / { on = ($0 == "<!-- ==== part: " name " ==== -->"); next }
-         on' agentics/templates/<toolchain>/root-AGENTS.md
+       awk -v name=<name> '{ sub(/\r$/, "") } /^<!-- ==== part: / { on = ($0 ==
+       "<!-- ==== part: " name " ==== -->"); next } on'
+       agentics/templates/<toolchain>/root-AGENTS.md
 
    Put each part where the template's line stands between the text
    `AGENTS.md` already has, after the part of a toolchain that is there, and

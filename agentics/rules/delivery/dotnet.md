@@ -32,9 +32,6 @@ build is given:
 - A kind that is none of the four is refused by the build.
 - `preview` is refused where the file has no `PreviewLabel`, and `release`
   where it has one. A label that is neither `preview` nor `rc` is refused.
-- **A `Version.props` from before the two were added needs no change.**
-  It has no label and no baseline, so it releases without a label and is
-  checked against nothing, as it always did.
 - MSBuild reads its properties from the environment, so a pipeline sets the
   two once and every `dotnet` command of its run builds the same version.
 - Never four numbers. `1.2.0.42` is a stable version to NuGet, and outranks
@@ -186,3 +183,25 @@ steps, for .NET: restore from the lock files in locked mode, build, run the
 unit tests and, where it is asked to, pack. It finds every solution git
 tracks, so it is used as it is in both layouts. The host file says where it
 is copied to and why each step is as it is.
+
+## A project a solution does not list is built as its own default
+
+`dotnet build <solution> -c Release` gives the configuration to the
+projects the solution lists. A project that one of them refers to and the
+solution does not list is built too, as its own default, which is Debug.
+
+- **It is seen in the log as `bin/Debug`** in a build that asked for
+  Release. A repository with more than one solution looks for it there:
+  a project of one solution that another's project refers to is the
+  usual case.
+- **What it costs**: the project is compiled a second time, and the
+  tests of the solution that only refers to it run against the build
+  nobody ships.
+- **It is mended by listing the project** in every solution whose
+  projects refer to it. Built once as Release by the first, it is found
+  up to date by the next.
+- **A project listed in two solutions is packed by both**, where both
+  are packed into one folder: the second writes the same package over
+  the first, made from the one build. Nothing is to be done about it;
+  it is said here so that the line of the log that names the package
+  twice is not taken for a fault.

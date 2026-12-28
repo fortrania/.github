@@ -77,7 +77,7 @@ below.
 ## Record the anticipated shape; do not build it
 
 A second stack, a fallback, discovery: when a design round settles how it
-would be done, write the shape down — `PENDING.md` in a repository that keeps
+would be done, write the shape down — `PLANNED.md` in a repository that keeps
 one, otherwise `DESIGN.md` — with the decisions and the reasons, so it is not
 re-derived, and leave room for it where leaving room is free (the sibling
 assembly name, the seam a second adapter would implement). Build it when it is
@@ -101,7 +101,7 @@ What this document leaves to the language of the code:
 | A collection of wire types materialized to cross the seam; a payload copied where a view would do, or wrapped unsafely with no measurement | Generated and third-party types stop at the adapter | `suggestion` |
 | The same exception-to-status mapping in more than one call | Generated and third-party types stop at the adapter | `suggestion` |
 | An adapter split into its own assembly with no second adapter and no consumer that needs it hidden | Namespace first, assembly second | `question` |
-| A second transport, backend or stack started without the shape recorded first | Record the anticipated shape | `suggestion` |
+| A second transport, backend or stack started without the shape recorded first | Record the anticipated shape; do not build it | `suggestion` |
 
 The general standard and the comment format are in
 [`code-review.md`](code-review.md).

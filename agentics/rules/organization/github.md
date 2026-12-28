@@ -18,10 +18,14 @@ workflow's run number going on from where it was; its packages made anew
 in the organization's registry by the first deploy, each private with the
 organization set to make them so; a member's token reading them; a second
 repository begun again there as one commit, deploying a package while
-private and made public afterwards, its package staying private. **Not yet
-verified:** the `.github` repository and what it shows, which is here as
-the host documents it; a transfer between two organizations; a private
-repository transferred.
+private and made public afterwards, its package staying private; and the
+organization's repository, `.github`, initialized as
+[`organization.md`](organization.md) has it and made public, its
+`profile/README.md` shown on the organization's front page to a visitor
+who is not signed in, with the whole address in it leading to the rules.
+**Not yet verified:** a file of `.github` serving as the default of a
+repository that has none, which is here as the host documents it; a
+transfer between two organizations; a private repository transferred.
 
 ## The organization's repository is `.github`
 
@@ -83,7 +87,7 @@ repository is at the new one some seconds later:
 - **Secret scanning and push protection are looked at again** on the
   moved repository, and switched on where they are off:
   [`../source-control/github.md`](../source-control/github.md),
-  *Repository settings*.
+  *Repository settings — once, after the repository exists on GitHub*.
 - **The check after the first deploy**, every line to end in `private`
   where the packages are meant to be:
 
@@ -130,7 +134,10 @@ copied by hand and the merge settings of
       gh repo edit <organization>/<name> --visibility public --accept-visibility-change-consequences
 
   then the ruleset and secret scanning, which a private repository under
-  the Free plan could not have, and the list of packages once more.
+  the Free plan could not have, and the list of packages once more. Seen:
+  in the seconds after the change the ruleset was refused, *Repository has
+  been locked*, and taken when asked again; the refusal is waited out and
+  is no answer.
 - **The old one**, renamed for the day it was set aside and archived:
 
       gh api -X PATCH repos/<owner>/<name> -f name=<name>-archive-<yyyymmdd>

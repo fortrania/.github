@@ -29,12 +29,14 @@ makes it selectable from a plain-language request.
 | Making a change for speed, judging one that may cost speed, or writing a figure about speed into a document or a change description | [`agentics/rules/coding/measuring-speed.md`](agentics/rules/coding/measuring-speed.md) — language-neutral |
 | Asking where something goes, how it should be named, or what the other layout looks like | [`agentics/rules/layout.md`](agentics/rules/layout.md) — both modes; then the file it names for the toolchain |
 | Starting to build with a toolchain this repository does not list yet | [`agentics/rules/layout.md`](agentics/rules/layout.md), *Adopting a toolchain* |
-| Checking a change for secrets, personal data, or local paths — or anything before a first push | [`agentics/rules/security-reminders.md`](agentics/rules/security-reminders.md) |
+| Checking a change for secrets, personal data, or local paths, or anything before a first push; or about to name another's product, project, organization or person, or to call one by a role | [`agentics/rules/security-reminders.md`](agentics/rules/security-reminders.md) |
 | Adding, upgrading, or replacing a package (any ecosystem) | [`agentics/rules/dependencies.md`](agentics/rules/dependencies.md) |
 | Building, committing or publishing what is made from another's code or data, a translation, a port or generated files, where their terms are not a permissive licence | [`agentics/rules/derived-work.md`](agentics/rules/derived-work.md) — settled by the user before anything derived is committed or packed |
+| Keeping a copy of another author's programs or tests as they were published, to run them; or changing such work for a run, a seed, a line no compiler takes | [`agentics/rules/saved-copy.md`](agentics/rules/saved-copy.md) — on the user's word for that work; byte for byte, under its own terms; a change that is no correction is a patch kept elsewhere |
 | Creating or finding a ticket, or asking which ticket a change is for | [`agentics/rules/change-tracking/change-tracking.md`](agentics/rules/change-tracking/change-tracking.md), then the tracker file it names |
 | Starting work on a ticket, naming a branch, publishing the repository, committing, or opening / updating / merging a pull request | [`agentics/rules/source-control/source-control.md`](agentics/rules/source-control/source-control.md), then the host file it names |
 | Giving the repository a version, adding or changing a pipeline, publishing a package, changing a version number, or referring to a package built here by a `-ci.` or `-dev` version | [`agentics/rules/delivery/delivery.md`](agentics/rules/delivery/delivery.md), then the toolchain's file and the host file it names — opt-in |
+| Adding, naming or starting a check that is not part of the build, benchmarks, a test suite of a standard, a corpus of programs, the tests on another machine; or having a pipeline fetch, or anything publish, a suite of tests or programs that is another's | [`agentics/rules/delivery/checks-on-demand.md`](agentics/rules/delivery/checks-on-demand.md) — a suite that is another's stays on a developer's machine until the repository's owner says otherwise for it |
 | Deciding whether repositories belong in an organization of their own, writing an organization's profile or rules, or moving a repository into one or beginning it again there | [`agentics/rules/organization/organization.md`](agentics/rules/organization/organization.md), then the host file it names |
 | Reviewing a pull request, a diff, or a set of changes | [`agentics/rules/coding/code-review.md`](agentics/rules/coding/code-review.md) — then the checklist it names for the language of the change |
 | Scrubbing, sweeping or auditing this repository for drift or inconsistency — or after any move, rename or restructure | [`agentics/rules/scrub.md`](agentics/rules/scrub.md) |
@@ -47,7 +49,8 @@ makes it selectable from a plain-language request.
 
 The documents above are the substance, for every tool. In Claude Code some
 are also invocable through a shim in `.claude/skills/` — `/new`, `/review`,
-`/change-tracking`, `/scrub`, `/optimize`, `/upgrade`, `/source-control` — or
+`/change-tracking`, `/scrub`, `/optimize`, `/upgrade`, `/source-control`,
+`/checks` — or
 just ask in plain language; each follows the same document. `/review` is the
 rules pass and the built-in `/code-review` the bug-hunting pass, and the two
 complement each other. `/scrub` is neither: it looks for drift and
