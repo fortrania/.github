@@ -215,6 +215,11 @@ builds. A scrub compares each with the tree, [`../scrub.md`](../scrub.md),
 A pipeline is given no stored secret where the host can do without one, and
 the host file says how.
 
+**What is too slow for these, or asked only now and then, is a check on
+demand**: a run of benchmarks, a test suite of a standard, the unit tests
+on another machine. It is a pipeline of its own that no change starts,
+named for its kind: [`checks-on-demand.md`](checks-on-demand.md).
+
 ## What is not a package goes to the host's releases
 
 A program that stands alone, an archive of programs, a file a user
@@ -243,8 +248,8 @@ then.
 ## A package of what is not the repository's own
 
 A translation or a port of another's code, another's data, files generated
-from another's sources: where their terms are not a permissive licence, or
-are not clear, a package of it is not released as the rest is.
+from another's sources: where their terms are not a permissive licence with
+an identifier, or are not clear, a package of it is not released as the rest is.
 [`../derived-work.md`](../derived-work.md) has what is settled first, how
 the files are marked, and what such a package says of itself.
 
@@ -287,7 +292,8 @@ has the steps, under *Another repository's pipeline*.
 
 ## Adopting it
 
-Offered when the repository is initialized, and again whenever a pipeline,
+Offered when the repository is initialized, unless it lists no toolchain
+and so has nothing to build, and again whenever a pipeline,
 a package or a version is asked for in a repository whose `.agentics.yaml`
 still says `delivery.versioning: false`. The `ci` pipeline packs and
 publishes and so needs versioning: asking for it is asking for both.
@@ -335,13 +341,9 @@ publishes. A repository that later publishes takes the other steps then,
 and adds `ci.yml` beside the two it has.
 
 **The copies are the repository's.** A sync replaces the templates and not
-the files copied from them, and its report does not yet say which
-templates moved. After a sync, and before it is committed, look:
-
-    git status --short -- agentics/templates/
-
-Where one of them is listed, compare it with the copy and take what
-applies.
+the files copied from them, and its report lists the templates of copied
+files that changed since the recorded commit. Where one is listed, compare
+it with the copy and take what applies, before the sync is committed.
 
 ## Toolchains
 

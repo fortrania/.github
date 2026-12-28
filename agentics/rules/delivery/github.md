@@ -33,7 +33,9 @@ One part of `dev.yml` and of `ci.yml` is the repository's: the list under
 below. Each comes as a standalone repository's; a monorepo puts its
 category folders where `src/**` and `test/**` stand, and an entry for a
 file the repository does not have, `NOTICE` where there is no licence, is
-taken out. The rest is used as it is, and builds every solution git tracks.
+taken out. A repository whose code differs by processor or system adds to
+`dev.yml` a job for each other runner, *What the workflow does, and why*
+below. The rest is used as it is, and builds every solution git tracks.
 `ci.yml` deploys from `main`, and a repository whose default branch has
 another name changes that one line, under `on:`. Open a pull request with
 them; `dev` runs on that pull request, and `ci` first runs when it is
@@ -41,7 +43,8 @@ merged. Never push `ci.yml` to the default branch directly, a new
 repository's first push included: that push deploys at once.
 
 A repository may have any number of workflows, one file each, and each
-with a list of its own. These are the ones the toolkit ships.
+with a list of its own. These are the ones the toolkit ships, with one
+that no change starts: *A check that is started by hand* below.
 
 **What is the user's to do**, and to be reminded of when the pipeline is
 added:
@@ -110,6 +113,14 @@ raised again afterwards, and never added unasked.
 - **The runner is Linux.** It is the cheapest, and a build that passes on a
   developer's Windows machine and on a Linux runner has been tried on two
   platforms.
+- **A repository whose code differs by processor or system builds on each.**
+  The shared build takes the runner as an input, `runner`, and is Linux of
+  x64 where none is given. `dev.yml` calls it once more for each other
+  runner, `ubuntu-24.04-arm` for one, a job with a name that says which,
+  `Build and test on Arm`; the
+  job that packs and the job that publishes stay on the first. A second
+  runner is a second check on every change, so it is added for code that
+  is taken there alone, and not to have tried more.
 
 ## It runs for what it builds
 
@@ -147,6 +158,143 @@ A workflow starts for a change to a path on its list, `paths:` under
 
 The list is checked against the tree by
 [`../scrub.md`](../scrub.md), *A pipeline's trigger list is still true*.
+
+## A check that is started by hand
+
+A check on demand, [`checks-on-demand.md`](checks-on-demand.md), is a
+workflow whose only trigger is `workflow_dispatch`: it is started from the
+host's page or with `gh workflow run`, and by nothing else. That file is
+read first, *A suite that is another's* above all, before one is written
+that fetches anything.
+
+**The template below has run**, with a repository's whole build and its
+tests: on the host's runners of Linux on x64 and on 64-bit Arm, of
+Windows on x64 and of macOS, and with a job added for an emulated
+machine. Not yet verified: the runner of Windows on Arm, which the
+template offers; and a part of the tests asked for on a Windows runner,
+for the reason given under `platforms.yml` below, at *What is typed for
+`only`*.
+
+- **It has no `paths:` and no other trigger**, so no change starts it and
+  a pull request shows no check of it. The scrub's check of trigger
+  lists passes over it, as it does one that another workflow calls.
+- **It can be started once it is on the default branch.** The host lists
+  no workflow of another branch to start by hand.
+- **Once it is there, a branch's copy of it is started from that
+  branch**, `gh workflow run <file> --ref <branch>`, and runs the
+  branch's file and the branch's code: that is how a change to one is
+  tried before it is merged. One that is new on a branch cannot be tried
+  so. Its first run is after its merge, and the change that adds it says
+  that it has not run.
+- **Only someone who may write to the repository can start one**, and it
+  runs the code of the branch it is started on.
+- **Its permissions are `contents: read`** and nothing more. One that
+  reads another repository's package adds what *Another repository's
+  pipeline* below says.
+- **An input that names what is fetched is a `choice`**, a list in the
+  file, never text: the file then says everything a run may fetch.
+- **An input never stands in a script.** It is given to a step as an
+  environment variable, so that nothing typed when the run is started is
+  run as a command.
+- **What it uploads is public where the repository is**, and so is its
+  log. It prints names and counts, and no source of a suite that is
+  another's.
+- **It reads no other private repository.** The run's token is for the
+  repository it runs in: a checkout of another repository succeeds where
+  that one is public, and fails where it is private, the same owner's
+  too. A check that fetches a suite kept in a repository of its own is
+  first run when that repository is public, so the order is: make it,
+  look it over, make it public, then run.
+- **A failure that is the host's is run again, not mended.** A registry
+  that refuses a pull, `toomanyrequests`, a download that times out, a
+  runner that is lost: it fails in a step that fetches, before a step of
+  the repository's own, and the same commit passes when run again.
+  `gh run rerun <run> --failed` starts the failed jobs alone and keeps
+  the others' results. A step that fails the same way twice is looked
+  at.
+- **Two runs of the same thing cancel the older**; runs of different
+  suites or machines go on together. The `concurrency` group is made of
+  the branch and the inputs, so that the same run on two branches is two
+  runs.
+- **A list has a first option, and the host's page offers it.** An
+  input that is a `choice` is never empty there, whatever the file
+  says; only a run started with `gh workflow run` has to name it.
+
+**`platforms.yml`**, from `agentics/templates/dotnet/`, is the one the
+toolkit ships: the unit tests on a runner chosen when it is started.
+
+- **It calls the shared build**, `build.yml`, as `dev.yml` does, with the
+  runner and with what takes a part of the tests, `test-arguments`, which
+  the test step is given after the solution.
+- **What is typed for `only` is split at blanks and nothing more.** A
+  `*` in it is not matched against file names, as the step sets `set
+  -f`. A quote stays a quote, so an argument with a blank in it cannot
+  be given. On a Windows runner the shell is Git Bash, which rewrites an
+  argument that begins with `/` as a path: a filter written that way,
+  xUnit v3's `--filter-query /...`, arrives changed there. Not yet
+  verified: that `MSYS_NO_PATHCONV=1` in the step's environment stops
+  it.
+- **The part is asked in the test framework's own words**, since the
+  toolkit does not know which a repository has: a filter by class, by
+  name, by trait.
+- **The list of runners is the repository's.** The template names the
+  host's own, of two processors and three systems; a repository takes out
+  what it has no use for.
+- **A machine that is no hosted runner is the repository's to add**, as a
+  job of its own in the same file: one that is emulated, for another byte
+  order, or a container, for another C library. Emulation is many times
+  slower, so such a job is given a part of the tests more often than all.
+- **The shared build's steps are POSIX `sh` on every runner**: it sets
+  `bash` as the shell, which the host's Windows runners have.
+
+The other kinds have no template: what a benchmark, a suite or a corpus
+needs differs too much from one repository to the next. Each is written
+to the same shape: the inputs of
+[`checks-on-demand.md`](checks-on-demand.md), `contents: read`, and the
+rules above.
+
+### Starting one, and reading what it found
+
+**Which checks a repository has is read from its workflows**, and
+declared nowhere else: those whose only trigger is `workflow_dispatch`.
+
+    gh workflow list
+    gh workflow view <file> --yaml      # its inputs, with what each may be
+    gh run list --workflow <file> --limit 5
+
+- **It is started with the inputs that were asked for**, each by its
+  name, `gh workflow run <file> -f <input>=<value>`, and from a branch
+  with `--ref <branch>` where a change to it or to the code is being
+  tried. An input left out is the file's default, and the report says
+  which were given.
+- **The run is the one whose address the command prints**, where it
+  prints one, as a `gh` of late does: the number at the end of it is the
+  run's. Where it prints none, the run is looked for a few seconds
+  later, `gh run list --workflow <file> --limit 5`, by the branch and
+  the time it was started, and not taken to be the newest: two runs of
+  one workflow started close together are told apart only so. It is
+  waited for with `gh run watch <run>`, and never by starting it again.
+- **Starting a run is an action on the host, and asks as one does**:
+  [`../source-control/source-control.md`](../source-control/source-control.md),
+  *For an agent*, has the row.
+- **What it found is its summary and what it kept**, and not its log: a
+  check writes its counts to the run's page and keeps its results as
+  an artifact, `gh run download <run> -n <name>`. The log is read for a
+  step that failed, `gh run view <run> --log-failed`.
+- **A run that failed is one of three**, told apart before anything is
+  said of the code: the host's, which is run again, as the list above
+  has it; the check's own, a script or a tool that broke; or a finding,
+  which is what the check is for.
+- **A run is set beside the one before it**, case by case, where the
+  results are a file of lines: what changed its result is the report,
+  and a count that stayed the same may hide two that changed places.
+- **The report says** what was run, the commit and the inputs; how long
+  it took; the counts; each case whose result changed, with what the
+  check said of it; and what was not looked at. A figure that was
+  worked out and not measured is said to be so.
+- **A run nobody asked for is not started.** A check costs minutes of
+  many machines; one is started when it is asked for, or as the step of
+  a procedure that names it, a refresh of a pinned version say.
 
 ## No stored secret
 
